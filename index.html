@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel・CSV自動化・業務システム開発｜株式会社Techno Management Service（TMS）</title>
+<meta name="description" content="株式会社Techno Management Service（TMS）は、Excel・CSVの自動化、経理業務の効率化、AI活用、小規模業務システム・Web制作のご相談に対応します。法人・個人事業主の業務課題に合わせた仕組みをご提案します。">
+<link rel="canonical" href="https://tms-92.pages.dev/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta property="og:title" content="Excel・CSV自動化・業務システム開発｜株式会社Techno Management Service（TMS）">
+<meta property="og:description" content="株式会社Techno Management Service（TMS）は、Excel・CSVの自動化、経理業務の効率化、AI活用、小規模業務システム・Web制作のご相談に対応します。法人・個人事業主の業務課題に合わせた仕組みをご提案します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社Techno Management Service">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://tms-92.pages.dev/">
+<meta property="og:image" content="https://tms-92.pages.dev/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TMSロゴと「業務自動化・AI活用・Webシステム開発」の文字">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://tms-92.pages.dev/#organization",
+   "name": "株式会社Techno Management Service",
+   "alternateName": "TMS",
+   "url": "https://tms-92.pages.dev/",
+   "logo": "https://tms-92.pages.dev/assets/logo.jpg",
+   "email": "info@tms-92.com",
+   "telephone": "+81-3-6903-9229",
+   "address": {
+    "@type": "PostalAddress",
+    "postalCode": "115-0045",
+    "addressRegion": "東京都",
+    "addressLocality": "北区",
+    "streetAddress": "赤羽1-41-5",
+    "addressCountry": "JP"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://tms-92.pages.dev/#website",
+   "url": "https://tms-92.pages.dev/",
+   "name": "株式会社Techno Management Service",
+   "inLanguage": "ja",
+   "publisher": {
+    "@id": "https://tms-92.pages.dev/#organization"
+   }
+  }
+ ]
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#080808;--dark:#111111;--dark2:#1a1a1a;--dark3:#222222;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --white:#ffffff;--off:#a3a3a3;--off2:#8a8a8a;--silver:#c0c0c0;
+  --accent:#4a9eff;--accent2:rgba(74,158,255,0.08);
+  --sans:'Inter','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','YuGothic','Meiryo',sans-serif;
+  --serif:'DM Serif Display',serif;
+  --nav-h:72px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden;}
+img{max-width:100%;}
+section[id]{scroll-margin-top:var(--nav-h);}
+
+/* ACCESSIBILITY */
+.skip-link{position:absolute;left:16px;top:-100px;z-index:300;background:var(--white);color:var(--black);padding:12px 20px;font-size:14px;font-weight:500;text-decoration:none;}
+.skip-link:focus{top:16px;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* NAV */
+nav#nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;gap:24px;transition:background 0.4s,padding 0.3s;}
+nav#nav.scrolled{background:rgba(8,8,8,0.94);backdrop-filter:blur(20px);padding:14px 60px;border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+.nav-logo-text{font-family:var(--serif);font-size:18px;color:var(--white);}
+.nav-logo-text span{color:var(--accent);}
+.nav-links{display:flex;gap:clamp(20px,2.4vw,40px);list-style:none;align-items:center;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--off);text-decoration:none;transition:color 0.2s;display:inline-flex;flex-direction:column;align-items:center;padding:6px 0;}
+.nav-links a:hover{color:var(--white);}
+.nav-ja{font-size:10px;letter-spacing:0.04em;text-transform:none;color:var(--accent);font-weight:400;line-height:1.2;}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.nav-cta{font-size:12px;font-weight:500;letter-spacing:0.06em;padding:10px 20px;border:1px solid var(--border2);color:var(--white);text-decoration:none;transition:background 0.2s,color 0.2s;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;}
+.nav-cta:hover{background:var(--white);color:var(--black);}
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:none;border:none;width:44px;height:44px;}
+.hamburger span{width:24px;height:1px;background:var(--white);display:block;}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--black);z-index:200;overflow-y:auto;padding:88px 24px 48px;}
+.mobile-menu.open{display:flex;flex-direction:column;}
+.mobile-menu-inner{margin:auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;}
+.mobile-menu a.mobile-link{font-size:28px;font-family:var(--serif);color:var(--white);text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:4px 12px;}
+.mobile-menu .nav-ja{font-family:var(--sans);font-size:12px;margin-top:4px;}
+.mobile-menu .mobile-cta{margin-top:12px;}
+.mobile-close{position:absolute;top:16px;right:16px;font-size:24px;color:var(--off);cursor:pointer;background:none;border:none;width:48px;height:48px;}
+body.menu-open{overflow:hidden;}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 80px;overflow:hidden;}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:11px;font-weight:500;letter-spacing:0.1em;color:var(--accent);margin-bottom:32px;}
+.hero-title{font-family:var(--serif);font-size:clamp(34px,8vw,110px);line-height:1.0;font-weight:400;letter-spacing:-0.02em;margin-bottom:36px;overflow-wrap:break-word;}
+.hero-title em{font-style:italic;color:var(--silver);}
+.hero-catch{font-size:clamp(20px,2.4vw,28px);font-weight:500;color:var(--white);line-height:1.5;margin-bottom:16px;}
+.hero-sub{font-size:16px;font-weight:300;color:var(--off);max-width:600px;line-height:1.9;margin-bottom:12px;}
+.hero-note{font-size:14px;font-weight:400;color:var(--silver);max-width:600px;line-height:1.8;margin-bottom:40px;}
+.hero-actions{display:flex;gap:16px 28px;align-items:center;flex-wrap:wrap;}
+.btn-primary{font-size:14px;font-weight:500;padding:14px 32px;background:var(--white);color:var(--black);text-decoration:none;transition:opacity 0.2s;display:inline-block;text-align:center;min-height:48px;line-height:1.5;}
+.btn-primary:hover{opacity:0.88;}
+.btn-ghost{font-size:14px;font-weight:400;color:var(--off);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color 0.2s;min-height:44px;}
+.btn-ghost:hover{color:var(--white);}
+.btn-ghost::after{content:'→';transition:margin 0.2s;}
+.btn-ghost:hover::after{margin-left:4px;}
+.hero-scroll{position:absolute;bottom:80px;right:60px;writing-mode:vertical-rl;font-size:10px;letter-spacing:0.2em;color:var(--off2);text-transform:uppercase;display:flex;align-items:center;gap:12px;z-index:2;}
+.hero-scroll::before{content:'';width:1px;height:60px;background:var(--off2);display:block;}
+
+/* SECTION BASE */
+section{position:relative;z-index:1;padding:120px 60px;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;}
+.section-title{font-family:var(--serif);font-size:clamp(32px,5vw,64px);font-weight:400;line-height:1.15;letter-spacing:-0.02em;}
+.section-title em{font-style:italic;color:var(--silver);}
+.section-note{font-size:13px;font-weight:300;color:var(--off);line-height:1.9;margin-top:32px;}
+
+/* SERVICE */
+#service{border-top:1px solid var(--border);}
+.service-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px;}
+.service-desc{font-size:15px;font-weight:300;color:var(--off);line-height:1.9;max-width:400px;}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.service-card{background:var(--black);padding:48px 40px;position:relative;overflow:hidden;transition:background 0.3s;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--accent);transition:height 0.4s ease;}
+.service-card:hover{background:var(--dark2);}
+.service-card:hover::before{height:100%;}
+.service-card-visual{margin-bottom:32px;height:80px;display:flex;align-items:center;}
+.service-card-visual svg{max-width:100%;}
+.service-card-num{font-size:11px;font-weight:400;color:var(--off2);letter-spacing:0.1em;margin-bottom:16px;}
+.service-card-en{font-size:11px;font-weight:500;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+.service-card-title{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--white);margin-bottom:20px;line-height:1.3;}
+.service-card-body{font-size:14px;font-weight:300;color:var(--off);line-height:1.9;}
+.service-banner{margin-top:64px;border:1px solid var(--border);position:relative;overflow:hidden;height:160px;}
+#service-canvas{width:100%;height:100%;display:block;}
+
+/* SOLUTIONS */
+#solutions{border-top:1px solid var(--border);background:var(--dark);}
+.solutions-header{margin-bottom:64px;}
+.solutions-sub{font-size:15px;font-weight:400;color:var(--off);margin-top:20px;}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
+.solution-card{background:var(--dark);padding:40px 36px;display:flex;flex-direction:column;}
+.solution-card .service-card-title{font-size:22px;margin-bottom:24px;}
+.solution-dl dt{font-size:11px;font-weight:500;letter-spacing:0.1em;color:var(--accent);margin-bottom:6px;}
+.solution-dl dd{font-size:14px;font-weight:300;color:var(--off);line-height:1.9;margin-bottom:20px;}
+.solution-dl dd.solution-effect{color:var(--white);font-weight:400;margin-bottom:0;}
+.solution-dl dt.solution-effect-label{padding-top:16px;border-top:1px solid var(--border2);}
+.solution-cta-card{justify-content:center;gap:24px;background:var(--dark2);}
+.solution-cta-card p{font-size:13px;font-weight:300;color:var(--off);line-height:1.9;}
+
+/* PRODUCTS */
+#products{border-top:1px solid var(--border);background:var(--black);}
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;margin-top:80px;}
+.product-name{font-family:var(--serif);font-size:48px;font-weight:400;margin-bottom:8px;letter-spacing:-0.02em;}
+.product-name small{font-family:var(--sans);font-size:16px;color:var(--off);letter-spacing:0;font-weight:300;margin-left:8px;}
+.product-status{display:inline-block;font-size:12px;font-weight:500;color:var(--accent);border:1px solid rgba(74,158,255,0.4);padding:4px 12px;border-radius:20px;margin-bottom:24px;}
+.product-desc{font-size:14px;font-weight:300;color:var(--off);line-height:1.9;margin-bottom:16px;}
+.product-note{font-size:12px;font-weight:300;color:var(--off2);line-height:1.8;margin-bottom:32px;}
+.product-link{font-size:13px;font-weight:500;color:var(--white);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--border2);padding:8px 0 4px;transition:border-color 0.2s,gap 0.2s;}
+.product-link:hover{border-color:var(--white);gap:12px;}
+.product-link::after{content:'→';}
+.product-figure{margin:0;}
+.product-figure figcaption{font-size:12px;color:var(--silver);margin-bottom:12px;line-height:1.6;}
+.product-mockup{background:var(--dark2);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.mockup-bar{background:var(--dark3);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.mockup-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.mockup-url{margin-left:8px;font-size:11px;color:var(--off2);background:var(--dark);padding:4px 12px;border-radius:4px;flex:1;min-width:0;}
+.mockup-body{padding:20px;}
+.mockup-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.mockup-stat{background:var(--dark3);border:1px solid var(--border);border-radius:6px;padding:14px;min-width:0;}
+.mockup-stat-label{font-size:10px;color:var(--off2);margin-bottom:4px;}
+.mockup-stat-val{font-size:20px;font-family:var(--serif);color:var(--white);}
+.mockup-table{background:var(--dark3);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.mockup-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;padding:10px 14px;font-size:11px;border-bottom:1px solid var(--border);color:var(--off);}
+.mockup-row:last-child{border-bottom:none;}
+.mockup-row:first-child{color:var(--off2);font-size:10px;letter-spacing:0.08em;}
+.mockup-badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;}
+.badge-green{background:rgba(40,200,64,0.15);color:#28c840;}
+.badge-blue{background:rgba(74,158,255,0.15);color:var(--accent);}
+
+/* PHILOSOPHY */
+#philosophy{border-top:1px solid var(--border);overflow:hidden;}
+.philosophy-visual{width:100%;height:300px;margin:80px 0;position:relative;}
+#philosophy-canvas{width:100%;height:100%;display:block;}
+.philosophy-quote{font-family:var(--serif);font-size:clamp(32px,5vw,64px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:32px;text-align:center;font-weight:400;}
+.philosophy-quote em{font-style:italic;color:var(--silver);}
+.philosophy-body{font-size:16px;font-weight:300;color:var(--off);line-height:2;text-align:center;margin-bottom:16px;}
+.philosophy-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;position:relative;list-style:none;}
+.philosophy-steps::before{content:'';position:absolute;top:5px;left:12.5%;width:75%;height:1px;background:var(--border2);}
+.philosophy-step{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.step-dot{width:12px;height:12px;border-radius:50%;background:var(--dark);border:1px solid var(--border2);position:relative;z-index:1;margin-bottom:6px;transition:background 0.4s,border-color 0.4s,box-shadow 0.4s;}
+.philosophy-step.active .step-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 16px rgba(74,158,255,0.5);}
+.step-label{font-size:11px;font-weight:600;letter-spacing:0.15em;color:var(--off2);text-transform:uppercase;transition:color 0.4s;}
+.philosophy-step.active .step-label{color:var(--white);}
+.step-ja{font-size:15px;font-weight:500;color:var(--silver);}
+.step-desc{font-size:12px;font-weight:300;color:var(--off2);line-height:1.7;max-width:160px;text-align:center;transition:color 0.4s;}
+.philosophy-step.active .step-desc{color:var(--off);}
+.philosophy-note{font-size:13px;font-weight:300;color:var(--off);text-align:center;margin-top:56px;line-height:1.9;}
+
+/* OUR APPROACH (旧 NUMBERS) */
+#numbers{border-top:1px solid var(--border);background:var(--dark);}
+.numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:80px;}
+.number-item{background:var(--dark);padding:48px 32px;text-align:center;}
+.number-val{font-family:var(--serif);font-size:40px;font-weight:400;color:var(--accent);line-height:1;margin-bottom:20px;letter-spacing:-0.02em;}
+.approach-title{font-size:18px;font-weight:500;color:var(--white);margin-bottom:12px;line-height:1.5;}
+.number-label{font-size:13px;font-weight:300;color:var(--off);line-height:1.8;}
+
+/* COMPANY */
+#company{border-top:1px solid var(--border);}
+.company-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:120px;margin-top:80px;align-items:start;}
+.company-table{width:100%;border-collapse:collapse;}
+.company-table tr{border-bottom:1px solid var(--border);}
+.company-table tr:first-child{border-top:1px solid var(--border);}
+.company-table th{font-size:11px;font-weight:400;letter-spacing:0.1em;color:var(--off2);text-align:left;padding:20px 16px 20px 0;width:120px;vertical-align:top;}
+.company-table td{font-size:14px;font-weight:300;color:var(--off);padding:20px 0;line-height:1.7;overflow-wrap:anywhere;}
+.company-message p{font-family:var(--serif);font-size:clamp(22px,3vw,38px);line-height:1.4;color:var(--white);letter-spacing:-0.01em;margin-bottom:28px;}
+.company-message p em{font-style:italic;color:var(--silver);}
+.company-message small{font-size:14px;font-weight:300;color:var(--off);line-height:2;display:block;}
+.company-message .company-brand{display:block;margin-top:24px;font-size:12px;font-weight:500;letter-spacing:0.12em;color:var(--accent);}
+.company-visual{margin-top:64px;height:140px;border:1px solid var(--border);overflow:hidden;}
+#company-canvas{width:100%;height:100%;display:block;}
+
+/* CONTACT */
+#contact{border-top:1px solid var(--border);min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+#contact-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.contact-inner{position:relative;z-index:2;max-width:720px;width:100%;}
+.contact-title{font-family:var(--serif);font-size:clamp(36px,8vw,96px);font-weight:400;line-height:1.0;letter-spacing:-0.03em;margin-bottom:32px;}
+.contact-title em{font-style:italic;color:var(--silver);}
+.contact-lead{font-size:clamp(18px,2.2vw,24px);font-weight:500;color:var(--white);margin-bottom:20px;line-height:1.6;}
+.contact-sub{font-size:15px;font-weight:300;color:var(--off);margin-bottom:48px;line-height:1.9;}
+.contact-email{display:inline-block;font-size:13px;color:var(--off);margin-top:24px;text-decoration:none;transition:color 0.2s;letter-spacing:0.05em;padding:8px 4px;}
+.contact-email:hover{color:var(--white);}
+.contact-privacy{font-size:12px;font-weight:300;color:var(--off);line-height:1.9;max-width:600px;margin:-24px auto 32px;}
+.contact-privacy a{color:var(--silver);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:40px 60px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1;}
+.footer-logo{display:flex;align-items:center;gap:8px;}
+.footer-logo-text{font-family:var(--serif);font-size:16px;color:var(--white);}
+.footer-logo-text span{color:var(--accent);}
+.footer-links{display:flex;gap:8px 24px;flex-wrap:wrap;}
+.footer-links a{font-size:11px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--off2);text-decoration:none;transition:color 0.2s;padding:8px 0;display:inline-block;}
+.footer-links a:hover{color:var(--white);}
+.footer-copy{font-size:11px;color:var(--off2);}
+
+/* REVEAL：本文は初期表示。reveal初期化に成功した場合のみ（html.reveal-ready）画面外要素へ演出を適用 */
+.reveal-ready .reveal{transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-ready .reveal:not(.visible){opacity:0;transform:translateY(28px);}
+
+/* RESPONSIVE */
+@media(max-width:1180px){
+  .menu-ready .nav-links{display:none;}
+  .menu-ready .hamburger{display:flex;}
+}
+@media(max-width:1024px){
+  .solution-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  nav#nav{padding:14px 24px;}
+  nav#nav.scrolled{padding:10px 24px;}
+  #hero{padding:110px 24px 60px;}
+  .hero-scroll{display:none;}
+  section{padding:80px 24px;}
+  .service-header{grid-template-columns:1fr;gap:24px;}
+  .service-grid{grid-template-columns:1fr;}
+  .service-card{padding:40px 28px;}
+  .solution-grid{grid-template-columns:1fr;}
+  .solution-card{padding:36px 28px;}
+  .product-layout{grid-template-columns:1fr;gap:48px;}
+  .philosophy-steps{grid-template-columns:1fr 1fr;gap:40px 16px;}
+  .philosophy-steps::before{display:none;}
+  .numbers-grid{grid-template-columns:1fr 1fr;}
+  .company-layout{grid-template-columns:1fr;gap:60px;}
+  footer{flex-direction:column;padding:40px 24px;text-align:center;}
+  .footer-links{justify-content:center;}
+}
+@media(max-width:600px){
+  .service-banner{height:120px;}
+  .numbers-grid{grid-template-columns:1fr;}
+  .number-item{padding:36px 24px;}
+  .company-table th{width:88px;}
+  .mockup-body{padding:12px;}
+  .mockup-stats{gap:6px;}
+  .mockup-stat{padding:10px 8px;}
+  .mockup-stat-val{font-size:16px;}
+  .mockup-row{padding:10px;}
+}
+@media(max-width:480px){
+  .cta-long{display:none;}
+  .nav-cta{padding:8px 14px;}
+  .hero-actions .btn-primary{width:100%;}
+  .btn-primary{padding:14px 20px;}
+  .philosophy-steps{grid-template-columns:1fr;}
+  .product-name{font-size:40px;}
+}
+/* JS無効・末尾JS未読込・メニュー初期化失敗時：ハンバーガーの代わりにページ内リンクを表示 */
+@media(max-width:1180px){
+  html:not(.menu-ready) .hamburger{display:none;}
+  html:not(.menu-ready) nav#nav{flex-wrap:wrap;background:rgba(8,8,8,0.94);}
+  html:not(.menu-ready) .nav-links{display:flex;order:3;width:100%;flex-wrap:wrap;gap:4px 20px;}
+  html:not(.menu-ready) .nav-links a{flex-direction:row;gap:6px;}
+  html:not(.menu-ready) #hero{padding-top:170px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .reveal-ready .reveal,.reveal-ready .reveal:not(.visible){opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<nav id="nav" aria-label="メインナビゲーション">
+  <a href="/" class="nav-logo" aria-label="Techno Management Service トップページ">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAeCAYAAABwmH1PAAAGVElEQVR42u2YaYzW1RnFf+edhW0UEFCKAuMCIsuIpQatSlFBo0ibaGxd2iZ+cGnTapomTVyiX0y03+pS08SoTZtaUeOKUURDUHFBUVAWkSlRUKClM4x0ZHNmjh88b/znzbwzgwHU6k0mc//v/97nPs+5557nuX/4rn0Lm219K2P4JgbeZ5/LA20Ptj2sONF2aV8Gb1v7wV6p4nmY7SGVINR2M38gMBwYZbsTaJa0pwKYUnG9/Fehj6Suas5JcmW/m3HFNVRYqwhUlyTHhm3XAccAdUAX0Aq00Y2hYjA1wCxgCXBkDOwC3gc2SGrfG+QlOc6XAkSH7frPu9ptuyZ+dEnq6gmEKmsMAsYAjcAAYD3QDJwGPAd0FO2pioNjgTMl3Zvfj03gwzJnJ/AJsANoLzCjfwJrAVZLaq8MwPZU4KGM+5mkN7pZfxAwMUxz1tuRYYPyNzABKus1S3o3di4DFktaX7m+uqNSkD4OOB2YJ6ml8P5g4BDgoAAwIXYmAvcB64BRwGhghaStAfDnwLuZd1/MXQn8B5gM3B8HhwNTgQ+Bj8KyK4BVCX4t8F/gf0CrpO0F34YCFwEvSlpZjqUqpQsTDwqKE4AzgBXA85LaKsYdD3QCDUF8CvCQpE22+wHjgI3AsoCzO0GUQVoVYOoTwNSA9S9Ju2yPBH6ace3Z5RpJyyv8GBw/vw8sAlYDO4pgdCtaBTU7PHTqlzMxG5hke1UC2AJ8nCDaJL2a+W8CI2zXSdoNrMx5bQQez47+M+CQYzEJuDM7s0fSqtiqCxv+LmlbfmsChifAwcBhAWxSfH4t4B0DtNpeE93okdKKQz8AlkraWfh9ZICojbNbgTkJen6FnQlxZBtwKNAE/BG4NBQ18DfgbuA6YCWwOcdljaTVFfbODcDzgRFhYGd82FJQ/n7ASWHVJ5UCqB6U9VBgbsRgcRXq14aeV8bWn6LmfwUuBDYk4HXA28BlYcfGApOOAO6NBhybgEeHEb/I+2uSav4SMeyo4s9psTFf0pbuFF+9pJM64DxgbBBbJmlHYdzkdNtDsW3A5cDVwExJb9keCFwQYFqAf0S06iJkF2fH1gKPRNmbchbvAe4ICB9nV0uS3in4MACYFkZuBJ6UtKdaelNvOTT9IcCpEZRW4IPs5GBgiqRHC/OWROButH0mcCvwNPBedudN27cD9ZKuSpqaFIGbA9wgaYHta4HzJZ1YsP2TKH1LdGFsaL4ZWCKptbeCRn0oN2uBocD34tj47Egr8GL6BwNPBeE/A6MlzbX9PHCLpOcKR6ABWBNxGQ9sl/Rp3s8AbpY0w/bDqZIuD/XPi25sSVExLOnpvaj45vjU0VPhUtuXYiaVTIek+6uUf2cnpTSkKptie1xoubNQbnbYPj3iBzBb0gMFk7uARbaPSop5KkdhXPRgAWBJCyv8aIqPLb0FU+rpZZDqjOAcYvsS29NsN5Tr5ST2/sDrUda1Wfy3wBPA8bbH2H7a9orQdjfwKXCW7eW2F9puBE4AHgV+Hcquk7Qm6WaApM5yIWG7wfYJti8Jy94GOnsrS/fqxmL7CGB6UtNOYDuwKTs7E3gpu/QM8EJ2sjHFxtFJQXOjwqSaejLq/UHGb0run5WxCoVfCsVH5QgNDIVfk7Rhv98zbQ+xPcL2SbYvtV1re7ztpf68ddp+xPZteW61fbLto/1Fawpjtub5LtsP2u7K8zLbE2P7Ytun2B5evvZ9mXt7qa8Dk6ZkuyY1aluuYD8E5iXNnBMhujrvFqVQ+EPO+WTgZKAjR2V6aDwH+H3GLoxuXBMVnhOBm5fxJUltuaPX7O3tqrQ3u5y7Z2dBsGYDz+aS8RvgFWB5qH4XcH2CXCDp9dDxuoLJ3wGNkpbmGEwAbgr1tyYFLQZ+lbWeAWblSknOtDkQzXa97em2z7I9MyUdtkfaPtX24tByU1S3OLfZ9vsVXynG2N6YOUtsz7A9qlxX2/6R7bOzZr8v67f2MQilgor+OKXgR8mh0yJcQ4FT8qHhhQjReuAN4OEciSskPVZpc1807Ysgi590IiDKnfpE4JdR4MNyYa8v5Ob+wJ4o+7+Tzh6Q9HLsulDtlXr6dPSV7HA3FwunShqX4GqzZnndsvMdCbo5qUrVLghf+0+mCbzPIO3vT8M6UIH3ISN0HTDF/a79H7fPABwvu5dwlnxpAAAAAElFTkSuQmCC" alt="" style="height:28px;width:auto;">
+    <span class="nav-logo-text">TMS<span>.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#service">Service</a></li>
+    <li><a href="#solutions">Solutions<span class="nav-ja">ご相談例</span></a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#company">Company</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta" aria-label="開発・業務改善の相談"><span class="cta-long">開発・業務改善の</span>相談</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="メニューを開く" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="サイトメニュー">
+  <button type="button" class="mobile-close" id="mobile-close" aria-label="メニューを閉じる">✕</button>
+  <div class="mobile-menu-inner">
+    <a href="#service" class="mobile-link">Service</a>
+    <a href="#solutions" class="mobile-link">Solutions<span class="nav-ja">ご相談例</span></a>
+    <a href="#products" class="mobile-link">Products</a>
+    <a href="#philosophy" class="mobile-link">Philosophy</a>
+    <a href="#company" class="mobile-link">Company</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="#contact" class="btn-primary mobile-cta">開発・業務改善を相談する</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<!-- HERO -->
+<section id="hero" aria-labelledby="hero-title">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="hero-label">Techno Management Service Co., Ltd.</p>
+    <h1 class="hero-title" id="hero-title">BUILDING BUSINESS<br>WITH <em>TECHNOLOGY.</em></h1>
+    <p class="hero-catch">テクノロジーで、事業をつくる。</p>
+    <p class="hero-sub">Excel・CSVの自動化、経理業務の効率化、Webシステム開発など。事業や業務の課題を理解し、AIとテクノロジーを活用した解決策をご提案します。</p>
+    <p class="hero-note">法人・個人事業主のお客様へ。小規模な業務改善からご相談いただけます。</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">開発・業務改善を相談する</a>
+      <a href="#solutions" class="btn-ghost">ご相談例を見る</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">Scroll</div>
+</section>
+
+<!-- SERVICE -->
+<section id="service" aria-labelledby="service-title">
+  <div class="service-header reveal">
+    <div>
+      <p class="section-label">Service</p>
+      <h2 class="section-title" id="service-title">4つの<br><em>事業領域</em></h2>
+    </div>
+    <p class="service-desc">業務の課題を整理し、事業に合った仕組みづくりを支援します。</p>
+  </div>
+  <div class="service-grid reveal">
+    <div class="service-card">
+      <div class="service-card-visual">
+        <svg width="120" height="60" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="30" r="5" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.8"/>
+          <circle cx="60" cy="15" r="4" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.6"/>
+          <circle cx="60" cy="45" r="4" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.6"/>
+          <circle cx="100" cy="30" r="5" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.8"/>
+          <line x1="25" y1="30" x2="56" y2="15" stroke="#4a9eff" stroke-width="0.8" opacity="0.4"/>
+          <line x1="25" y1="30" x2="56" y2="45" stroke="#4a9eff" stroke-width="0.8" opacity="0.4"/>
+          <line x1="64" y1="15" x2="95" y2="30" stroke="#4a9eff" stroke-width="0.8" opacity="0.4"/>
+          <line x1="64" y1="45" x2="95" y2="30" stroke="#4a9eff" stroke-width="0.8" opacity="0.4"/>
+          <circle cx="20" cy="30" r="2" fill="#4a9eff" opacity="0.9"/>
+          <circle cx="100" cy="30" r="2" fill="#4a9eff" opacity="0.9"/>
+          <text x="8" y="50" font-size="7" fill="#4a9eff" font-family="Inter" opacity="0.5">INPUT</text>
+          <text x="84" y="50" font-size="7" fill="#4a9eff" font-family="Inter" opacity="0.5">OUTPUT</text>
+        </svg>
+      </div>
+      <p class="service-card-num">01</p>
+      <p class="service-card-en">AI / System</p>
+      <h3 class="service-card-title">AI・業務システム開発</h3>
+      <p class="service-card-body">繰り返し作業の自動化、データ処理、業務ツールなど、日々の業務課題に合わせた開発をご提案します。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card-visual">
+        <svg width="120" height="60" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="5" y="35" width="12" height="20" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.5"/>
+          <rect x="22" y="25" width="12" height="30" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.6"/>
+          <rect x="39" y="15" width="12" height="40" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.7"/>
+          <rect x="56" y="20" width="12" height="35" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.7"/>
+          <rect x="73" y="10" width="12" height="45" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.8"/>
+          <rect x="90" y="18" width="12" height="37" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.6"/>
+          <line x1="5" y1="55" x2="110" y2="55" stroke="rgba(74,158,255,0.3)" stroke-width="0.5"/>
+          <polyline points="11,35 28,25 45,15 62,20 79,10 96,18" fill="none" stroke="#4a9eff" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+      </div>
+      <p class="service-card-num">02</p>
+      <p class="service-card-en">Accounting</p>
+      <h3 class="service-card-title">経理・会計業務の効率化</h3>
+      <p class="service-card-body">経費データの整理、売上集計、会計ソフト向けデータ作成など、経理業務の負担軽減を目指します。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card-visual">
+        <svg width="160" height="60" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="5" y="5" width="70" height="50" rx="3" fill="none" stroke="rgba(74,158,255,0.3)" stroke-width="0.8"/>
+          <text x="12" y="18" font-size="7" fill="#4a9eff" font-family="monospace" opacity="0.7">const app = () =&gt; {</text>
+          <text x="16" y="28" font-size="7" fill="rgba(74,158,255,0.5)" font-family="monospace">  return &lt;AI /&gt;;</text>
+          <text x="12" y="38" font-size="7" fill="#4a9eff" font-family="monospace" opacity="0.7">}</text>
+          <rect x="85" y="5" width="70" height="50" rx="3" fill="none" stroke="rgba(74,158,255,0.2)" stroke-width="0.8"/>
+          <rect x="90" y="12" width="30" height="4" rx="1" fill="rgba(74,158,255,0.3)"/>
+          <rect x="90" y="20" width="50" height="4" rx="1" fill="rgba(74,158,255,0.2)"/>
+          <rect x="90" y="28" width="40" height="4" rx="1" fill="rgba(74,158,255,0.25)"/>
+          <rect x="90" y="36" width="55" height="4" rx="1" fill="rgba(74,158,255,0.15)"/>
+        </svg>
+      </div>
+      <p class="service-card-num">03</p>
+      <p class="service-card-en">Development</p>
+      <h3 class="service-card-title">Web・プロダクト開発</h3>
+      <p class="service-card-body">ホームページ、Webアプリ、管理画面など、目的や予算に合わせて必要な機能を検討します。</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card-visual">
+        <svg width="120" height="60" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <circle cx="60" cy="30" r="22" fill="none" stroke="rgba(74,158,255,0.15)" stroke-width="0.8"/>
+          <circle cx="60" cy="30" r="14" fill="none" stroke="rgba(74,158,255,0.25)" stroke-width="0.8"/>
+          <circle cx="60" cy="30" r="6" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.6"/>
+          <line x1="60" y1="8" x2="60" y2="0" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+          <line x1="82" y1="30" x2="90" y2="30" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+          <line x1="38" y1="30" x2="30" y2="30" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+          <line x1="60" y1="52" x2="60" y2="60" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+          <circle cx="60" cy="0" r="2" fill="#4a9eff" opacity="0.6"/>
+          <circle cx="90" cy="30" r="2" fill="#4a9eff" opacity="0.6"/>
+          <circle cx="30" cy="30" r="2" fill="#4a9eff" opacity="0.6"/>
+          <circle cx="60" cy="60" r="2" fill="#4a9eff" opacity="0.6"/>
+        </svg>
+      </div>
+      <p class="service-card-num">04</p>
+      <p class="service-card-en">New Business</p>
+      <h3 class="service-card-title">新規事業・DX支援</h3>
+      <p class="service-card-body">新しい事業のアイデア整理、業務フローの見直し、試作品の開発など、事業の具体化を支援します。</p>
+    </div>
+  </div>
+  <p class="section-note reveal">ご依頼内容に応じて、対応可能な範囲をご案内します。税務相談・税務申告等の専門業務は本サイトの受託開発メニューに含みません。</p>
+  <div class="service-banner reveal">
+    <canvas id="service-canvas" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions" aria-labelledby="solutions-title">
+  <div class="solutions-header reveal">
+    <p class="section-label">Solutions</p>
+    <h2 class="section-title" id="solutions-title">こんな業務、<br><em>お困りではありませんか？</em></h2>
+    <p class="solutions-sub">開発・業務改善のご相談例</p>
+  </div>
+  <div class="solution-grid reveal">
+    <div class="solution-card">
+      <p class="service-card-num">01</p>
+      <h3 class="service-card-title">Excel・CSV業務自動化</h3>
+      <dl class="solution-dl">
+        <dt>具体例</dt>
+        <dd>複数ファイルの統合、重複削除、売上・経費の集計、月次レポート作成</dd>
+        <dt class="solution-effect-label">目指す効果</dt>
+        <dd class="solution-effect">手作業・転記作業の削減へ</dd>
+      </dl>
+    </div>
+    <div class="solution-card">
+      <p class="service-card-num">02</p>
+      <h3 class="service-card-title">経理・請求書業務の効率化</h3>
+      <dl class="solution-dl">
+        <dt>具体例</dt>
+        <dd>領収書・請求書データの整理、経費集計、会計ソフト用CSVの作成</dd>
+        <dt class="solution-effect-label">目指す効果</dt>
+        <dd class="solution-effect">入力ミスや集計負担の軽減へ</dd>
+      </dl>
+    </div>
+    <div class="solution-card">
+      <p class="service-card-num">03</p>
+      <h3 class="service-card-title">小規模業務システム開発</h3>
+      <dl class="solution-dl">
+        <dt>具体例</dt>
+        <dd>顧客管理、入力フォーム、管理画面、データ管理、通知・集計</dd>
+        <dt class="solution-effect-label">目指す効果</dt>
+        <dd class="solution-effect">業務情報の一元化へ</dd>
+      </dl>
+    </div>
+    <div class="solution-card">
+      <p class="service-card-num">04</p>
+      <h3 class="service-card-title">AIを活用した業務改善</h3>
+      <dl class="solution-dl">
+        <dt>具体例</dt>
+        <dd>文章・データ処理、問い合わせ分類、定型業務の効率化</dd>
+        <dt class="solution-effect-label">目指す効果</dt>
+        <dd class="solution-effect">繰り返し業務の省力化へ</dd>
+      </dl>
+    </div>
+    <div class="solution-card">
+      <p class="service-card-num">05</p>
+      <h3 class="service-card-title">ホームページ・Web制作</h3>
+      <dl class="solution-dl">
+        <dt>具体例</dt>
+        <dd>法人サイト、サービス紹介ページ、既存ホームページの改善</dd>
+        <dt class="solution-effect-label">目指す効果</dt>
+        <dd class="solution-effect">営業活動・サービス認知の強化へ</dd>
+      </dl>
+    </div>
+    <div class="solution-card solution-cta-card">
+      <p>上記はご相談例です。実際の対応可否・費用・納期は、ご依頼内容を確認したうえで個別にご案内します。</p>
+      <a href="#contact" class="btn-primary">自社の業務について相談する</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" aria-labelledby="products-title">
+  <div class="reveal">
+    <p class="section-label">Products</p>
+    <h2 class="section-title" id="products-title">自社プロダクト</h2>
+  </div>
+  <div class="product-layout">
+    <div class="product-info reveal">
+      <h3 class="product-name">Receipic<small>（レシピック）</small></h3>
+      <p class="product-status">自社プロダクト｜再開発中・新規有料販売停止中</p>
+      <p class="product-desc">領収書や請求書などのデータ整理を効率化するために開発しているAI活用型Webサービスです。写真・PDFからのデータ処理、仕訳情報の整理、CSV出力など、経理業務の負担軽減を目指した機能の開発・改善に取り組んでいます。</p>
+      <p class="product-desc">TMSでは、自社プロダクト開発を通じて、業務課題の整理、システム設計、機能開発、検証、改善に取り組んでいます。</p>
+      <p class="product-note">※現在、再開発中のため、新規の有料プランのお申し込みを停止しています。機能の提供状況は開発・改修に伴い変更される場合があります。</p>
+      <a href="https://receipic.com" target="_blank" rel="noopener" class="product-link">receipic.com を見る<span class="visually-hidden">（新しいタブで開きます）</span></a>
+    </div>
+    <figure class="product-figure reveal">
+      <figcaption>画面イメージ（サンプルデータ・実際の画面とは異なります）</figcaption>
+      <div class="product-mockup">
+        <div class="mockup-bar" aria-hidden="true">
+          <div class="mockup-dot" style="background:#ff5f57;"></div>
+          <div class="mockup-dot" style="background:#ffbd2e;"></div>
+          <div class="mockup-dot" style="background:#28c840;"></div>
+          <div class="mockup-url">Receipic UI Concept</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-stats">
+            <div class="mockup-stat"><div class="mockup-stat-label">今月の件数</div><div class="mockup-stat-val">142</div></div>
+            <div class="mockup-stat"><div class="mockup-stat-label">合計金額</div><div class="mockup-stat-val">¥284k</div></div>
+            <div class="mockup-stat"><div class="mockup-stat-label">消費税</div><div class="mockup-stat-val">¥23k</div></div>
+          </div>
+          <div class="mockup-table">
+            <div class="mockup-row"><span>店舗名 / 品目</span><span>金額</span><span>ステータス</span></div>
+            <div class="mockup-row"><span>コンビニ 領収書</span><span>¥1,240</span><span><span class="mockup-badge badge-green">完了</span></span></div>
+            <div class="mockup-row"><span>オンライン 請求書</span><span>¥32,800</span><span><span class="mockup-badge badge-blue">処理中</span></span></div>
+            <div class="mockup-row"><span>公共料金 明細</span><span>¥8,640</span><span><span class="mockup-badge badge-green">完了</span></span></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy" aria-labelledby="philosophy-title">
+  <div class="reveal" style="text-align:center;">
+    <p class="section-label">Philosophy</p>
+    <h2 class="philosophy-quote" id="philosophy-title">We don't just consult.<br><em>We build.</em></h2>
+    <p class="philosophy-body">課題を整理し、解決策を考え、<br>実際に使える仕組みを目指す。</p>
+  </div>
+  <div class="philosophy-visual reveal">
+    <canvas id="philosophy-canvas" aria-hidden="true"></canvas>
+  </div>
+  <ol class="philosophy-steps reveal" aria-label="ご依頼の流れ">
+    <li class="philosophy-step">
+      <div class="step-dot" aria-hidden="true"></div>
+      <div class="step-label" lang="en">Discuss</div>
+      <div class="step-ja">ご相談</div>
+      <div class="step-desc">課題や要望を確認</div>
+    </li>
+    <li class="philosophy-step">
+      <div class="step-dot" aria-hidden="true"></div>
+      <div class="step-label" lang="en">Design</div>
+      <div class="step-ja">仕様・見積り</div>
+      <div class="step-desc">開発範囲・費用・納期を整理</div>
+    </li>
+    <li class="philosophy-step">
+      <div class="step-dot" aria-hidden="true"></div>
+      <div class="step-label" lang="en">Build</div>
+      <div class="step-ja">開発・確認</div>
+      <div class="step-desc">合意した仕様に基づき開発・動作確認</div>
+    </li>
+    <li class="philosophy-step">
+      <div class="step-dot" aria-hidden="true"></div>
+      <div class="step-label" lang="en">Deliver</div>
+      <div class="step-ja">納品</div>
+      <div class="step-desc">確認後に引き渡し</div>
+    </li>
+  </ol>
+  <p class="philosophy-note reveal">納品後の保守・追加改修については個別にご相談ください。</p>
+</section>
+
+<!-- OUR APPROACH（旧 NUMBERS：id="numbers" は互換性のため保持） -->
+<section id="numbers" aria-labelledby="approach-title">
+  <div class="reveal">
+    <p class="section-label">Our Approach</p>
+    <h2 class="section-title" id="approach-title">TMSの開発方針</h2>
+  </div>
+  <div class="numbers-grid reveal">
+    <div class="number-item"><div class="number-val" aria-hidden="true">01</div><h3 class="approach-title">法人として対応</h3><p class="number-label">株式会社としての受託・契約</p></div>
+    <div class="number-item"><div class="number-val" aria-hidden="true">02</div><h3 class="approach-title">目的・仕様を整理</h3><p class="number-label">開発範囲と完成条件を明確化</p></div>
+    <div class="number-item"><div class="number-val" aria-hidden="true">03</div><h3 class="approach-title">AI活用型開発</h3><p class="number-label">AIを活用した設計・実装・検証</p></div>
+    <div class="number-item"><div class="number-val" aria-hidden="true">04</div><h3 class="approach-title">動作確認を重視</h3><p class="number-label">合意した仕様に基づく確認</p></div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section id="company" aria-labelledby="company-title">
+  <div class="reveal">
+    <p class="section-label">Company</p>
+    <h2 class="section-title" id="company-title">会社概要</h2>
+  </div>
+  <div class="company-layout">
+    <table class="company-table reveal">
+      <tr><th scope="row">会社名</th><td>株式会社Techno Management Service</td></tr>
+      <tr><th scope="row">代表者</th><td>小松原 貴之</td></tr>
+      <tr><th scope="row">設立</th><td>2015年9月2日</td></tr>
+      <tr><th scope="row">所在地</th><td>東京都北区赤羽1-41-5</td></tr>
+      <tr><th scope="row">TEL / FAX</th><td>03-6903-9229</td></tr>
+      <tr><th scope="row">メール</th><td>info@tms-92.com</td></tr>
+      <tr><th scope="row">法人番号</th><td>2040001092023</td></tr>
+      <tr><th scope="row">事業内容</th><td>AI活用HP・Webアプリ開発<br>経理・会計業務の効率化<br>新規事業の企画・開発<br>業務改善・DX支援</td></tr>
+    </table>
+    <div class="company-message reveal">
+      <p>事業を理解し、<br>テクノロジーで<br><em>仕組みをつくる。</em></p>
+      <small>株式会社Techno Management Serviceは、事業や業務の課題を理解し、AIとテクノロジーを活用した解決策の具体化に取り組む会社です。日々の業務改善からWebサービスの開発、新規事業の企画まで、お客様の目的に合わせて必要な仕組みを考えます。開発においては、AI開発ツールを活用しながら、仕様の整理、完成物の確認、テストを重視します。</small>
+      <span class="company-brand" lang="en">AI × IT × Accounting × Business Development</span>
+    </div>
+  </div>
+  <div class="company-visual reveal">
+    <canvas id="company-canvas" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-title">
+  <canvas id="contact-canvas" aria-hidden="true"></canvas>
+  <div class="contact-inner reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="contact-title" id="contact-title">LET'S BUILD<br><em>SOMETHING.</em></h2>
+    <p class="contact-lead">まずは、業務のお悩みをお聞かせください。</p>
+    <p class="contact-sub">Excelの集計を自動化したい。経理業務をもっと効率化したい。自社専用のシステムを作りたい。<br>具体的な仕様が決まっていない段階でも、ご相談いただけます。</p>
+    <p class="contact-privacy">お問い合わせで取得する個人情報は、ご相談への回答・お見積り等の対応に利用します。詳しくは<a href="/privacy">プライバシーポリシー</a>をご確認ください。パスワード、マイナンバー、顧客の個人情報等はフォームに入力しないでください。</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSduO4Bz_pAJNquEm5-l2iSBU8i1aLaQIknvlJf1cPtAcPP6CA/viewform" target="_blank" rel="noopener" class="btn-primary">開発・業務改善について相談する<span class="visually-hidden">（新しいタブでGoogleフォームを開きます）</span></a>
+    <br>
+    <a href="mailto:info@tms-92.com" class="contact-email">info@tms-92.com</a>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAYCAYAAAC8/X7cAAAEnklEQVR42u2XW4jVVRjFf+vM6Oh4nfGamje8Z5pkCWElUlFJRHQxgh6kHuolkHzoJbrQBcGnnrrYSyBBYWQXSNQMpELDyBDNSUfH1FEc834ZL7N6aJ34dzozmRaI9IfD+bPPt9dee33f+vY+cLU9tnVVcLuSNnLRXGzX2+5bMVbKR9WAuwK3XWO7pitiXeCWbJcqxvvari+O1ZYnSDLQAxhuux0wsFtSe2cEMociRghJUoekC0UhAJdjJLk4vwquM687MBKoAboDrcCpPzAq0iRgNrAd6A2MAy4Ah4CDwHGgHTib2D5AN6BN0vmCEGXMe4CSpM+rbLQGGAicD66D1SO4A4EBEXkHcAyYAKwrC0FIVAL3Bu4E1ko6YrsRGAU0AnX5NGSBJqAF6AXslLTXdh9gItAG7Az8uMxpknTM9jBgDHAKuBaYlPjDEag97y2SDqWs7wBWZ77+soFCFnoCo4G7gWZglaSThZhpiRkQUp8Cp0PyIPAF0A/YH2IlYAswFDgJ3BUxmiPGfcCRZPmMpE1FT4b4eGBl5pwuZllVnD455dMduCXK7Mn3/qjbIqnZdi+gQdKeQp23AC9mMyuC+RBQDywGRkk6l/jhwFFJJ2yPBsYCPwFDkuERwGDgG+BMMral6L9qGagHbgC2Svq17P7U5XngBDA/YCsknbb9IPBwarkpi3WL2gbWZKxn1OwHLJf0ge064H6gL/B+xKsFjks6lvUbgCnAJuBkMQO1VTrASdubgbm2O4D1kvbHRNgeAWwGbgYm2Z4NLAJeSYamA9cla/vTPfoC16c5fAYMAhYHa01U/g5olPRLQdAhwKzw/DKZ+pPoVXtweYe2xycbAvalPIZFnS2J2QAslPS17SWJ2Sdpue3ngO6SXrb9ADAcGCPpWdszgbck3RicSUD/bHw0cE3W3SRpWyW3TjdQ0VIbQ3hiQE8B36dWDwIbgKXAspTeSEmvF/zwQ0ppavlMsL0ofmoDngAWADNj8h3AjHS1lvihNQavem7UdnUwpx77ACvL9RgSzcDUdJFjwDPA88CBEJ+T0InpQnNtXwC+AjYC54AXUmJ1QAewRlIr8G3W6ANMi6/aOiNZ29lJmHTtysJzY7YDAWuPGXcC64HHgXmp8wXA7VHtfCCXJJvr4ocfgdvinfocUHty5gxKFzoLbJS0u1rpXMqFqp/tCbYn2n7E9hTb022v9u/PVtsf5/1D2422D9s+YXuw7WX57RPbm/O+1vYM25Ntzw/2BNv9L5ZX6WJuglHgqKSm1HRrzHZTzPYmcBR4DXgMeAd4Ohm4ADwFvAc8Cryag+vt9PpZwN7g1Ulqyg1AF3MLrf27gEJHUg63sSEwD1gbEq05G14CnsyVYkI20AEclrTS9lDg3fhnKbALWAXcmy432nYT0H7ZJdNJNkq2B9geXDF+q+0m2/tsNxRK7aOUzKSMNdjebXuH7TkVGIODXfonnHQZmynPrclNdBywMCfx+GTmVGJ6xtTb89sbkrbZrk2JcamK61KJV1ybS5I6bA9MR1HasAotuTz2s6SD5Tld4V6x/1f/zb+r+i980gWui6r//wC/AeYx2B0b5ErGAAAAAElFTkSuQmCC" alt="" style="height:22px;width:auto;">
+    <span class="footer-logo-text">TMS<span>.</span></span>
+  </div>
+  <nav class="footer-links" aria-label="フッターナビゲーション">
+    <a href="#service">Service</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#products">Products</a>
+    <a href="#company">Company</a>
+    <a href="#contact">Contact</a>
+    <a href="/legal">特定商取引法</a>
+    <a href="/privacy">プライバシーポリシー</a>
+  </nav>
+  <p class="footer-copy">© 2015–2026 Techno Management Service</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;
+var reduceMQ=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+function prefersReduced(){return !!(reduceMQ&&reduceMQ.matches);}
+function onMQChange(mq,fn){if(!mq)return;if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn);}
+function showAllReveal(){var r=document.querySelectorAll('.reveal');for(var i=0;i<r.length;i++)r[i].classList.add('visible');}
+function activateSteps(){var s=document.querySelectorAll('.philosophy-step');for(var i=0;i<s.length;i++)s[i].classList.add('active');}
+
+// ─── REVEAL（本文は初期表示。初期化に成功した場合のみ画面外要素へ演出を適用）
+try{
+  if(!('IntersectionObserver' in window)||prefersReduced()){
+    showAllReveal();
+  }else{
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+    },{threshold:.1});
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    var reveals=document.querySelectorAll('.reveal');
+    for(var ri=0;ri<reveals.length;ri++){
+      var rb=reveals[ri].getBoundingClientRect();
+      if(rb.top<vh&&rb.bottom>0)reveals[ri].classList.add('visible');else obs.observe(reveals[ri]);
+    }
+    root.classList.add('reveal-ready');
+  }
+}catch(err){
+  root.classList.remove('reveal-ready');
+  showAllReveal();
+}
+
+// ─── PHILOSOPHY STEPS
+try{
+  var ps=document.querySelector('.philosophy-steps');
+  if(ps){
+    if(!('IntersectionObserver' in window)||prefersReduced()){
+      activateSteps();
+    }else{
+      var sObs=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){
+            var steps=document.querySelectorAll('.philosophy-step');
+            steps.forEach(function(s,i){setTimeout(function(){s.classList.add('active');},i*300);});
+            sObs.disconnect();
+          }
+        });
+      },{threshold:.5});
+      sObs.observe(ps);
+    }
+  }
+}catch(err){activateSteps();}
+
+// ─── NAV
+var nav=document.getElementById('nav');
+function updateNav(){if(nav)nav.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',updateNav,{passive:true});
+updateNav();
+
+// ─── MOBILE MENU（aria-expanded / Escape / フォーカス管理）。初期化完了時のみ html.menu-ready
+try{(function(){
+  var btn=document.getElementById('hamburger');
+  var menu=document.getElementById('mobile-menu');
+  var closeBtn=document.getElementById('mobile-close');
+  if(!btn||!menu||!closeBtn)return;
+  var outside=[nav,document.getElementById('main'),document.querySelector('body > footer'),document.querySelector('.skip-link')];
+  function setInert(on){outside.forEach(function(el){if(!el)return;if(on){el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}else{el.removeAttribute('inert');el.removeAttribute('aria-hidden');}});}
+  function focusables(){return Array.prototype.slice.call(menu.querySelectorAll('a[href],button:not([disabled])'));}
+  function isOpen(){return menu.classList.contains('open');}
+  function open(){
+    menu.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    document.body.classList.add('menu-open');
+    setInert(true);
+    closeBtn.focus();
+  }
+  function close(returnFocus){
+    if(!isOpen())return;
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+    setInert(false);
+    if(returnFocus)btn.focus();
+  }
+  btn.addEventListener('click',function(){if(isOpen())close(true);else open();});
+  closeBtn.addEventListener('click',function(){close(true);});
+  menu.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){close(false);});
+  });
+  document.addEventListener('keydown',function(e){
+    if(!isOpen())return;
+    if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();close(true);return;}
+    if(e.key==='Tab'){
+      var f=focusables();if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  // 画面幅がPC表示に戻った場合はメニューを閉じる
+  var wide=window.matchMedia?window.matchMedia('(min-width: 1181px)'):null;
+  onMQChange(wide,function(){if(wide.matches)close(false);});
+  root.classList.add('menu-ready');
+})();}catch(err){root.classList.remove('menu-ready');}
+
+// ─── CANVAS 共通制御：画面外・非表示タブで停止／モーション軽減時は静止画
+var scenes=[];
+function createScene(id,scene){
+  try{
+    var c=document.getElementById(id);
+    if(!c||!c.getContext)return;
+    var ctx=c.getContext('2d');
+    if(!ctx)return;
+    var s={c:c,ctx:ctx,W:0,H:0,t:0,visible:false,noIO:!('IntersectionObserver' in window),raf:0};
+    var ok=function(){return s.W>0&&s.H>0;};
+    var stop=function(){if(s.raf){cancelAnimationFrame(s.raf);s.raf=0;}};
+    var render=function(advance){
+      if(!ok())return;
+      try{scene.draw(s,advance);}catch(err){s.failed=true;stop();c.setAttribute('data-anim','error');}
+    };
+    var shouldRun=function(){return !s.failed&&!s.noIO&&s.visible&&!document.hidden&&!prefersReduced()&&ok();};
+    var loop=function(){s.raf=0;render(true);if(shouldRun())s.raf=requestAnimationFrame(loop);};
+    var update=function(){
+      if(s.failed)return;
+      if(shouldRun()){if(!s.raf)s.raf=requestAnimationFrame(loop);c.setAttribute('data-anim','running');}
+      else{stop();c.setAttribute('data-anim',(prefersReduced()||s.noIO)?'static':'paused');}
+    };
+    var resize=function(){
+      s.W=c.width=c.offsetWidth;s.H=c.height=c.offsetHeight;
+      if(ok()){scene.init(s);render(false);}
+      update();
+    };
+    s.update=update;s.resize=resize;
+    resize();
+    // IntersectionObserver が使えない場合は静止画を1回描画して停止（画面外での無限描画を防止）
+    if(!s.noIO){
+      try{
+        new IntersectionObserver(function(es){es.forEach(function(e){s.visible=e.isIntersecting;});update();},{rootMargin:'100px'}).observe(c);
+      }catch(err){s.noIO=true;update();}
+    }
+    scenes.push(s);
+  }catch(err){/* Canvas取得失敗時も本文・ナビは影響を受けない */}
+}
+var resizeTimer;
+window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){scenes.forEach(function(s){s.resize();});},150);});
+document.addEventListener('visibilitychange',function(){scenes.forEach(function(s){s.update();});});
+onMQChange(reduceMQ,function(){scenes.forEach(function(s){s.resize();});if(prefersReduced()){showAllReveal();activateSteps();}});
+
+// ─── HERO CANVAS: neural network + data streams
+createScene('hero-canvas',{
+  init:function(s){
+    var W=s.W,H=s.H;s.nodes=[];s.particles=[];
+    for(var i=0;i<28;i++)s.nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1});
+    for(var j=0;j<40;j++)s.particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,alpha:Math.random()*.2+.05,r:Math.random()+.5});
+  },
+  draw:function(s,advance){
+    var ctx=s.ctx,W=s.W,H=s.H,nodes=s.nodes,x,y,i,j;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,0.025)';ctx.lineWidth=1;
+    for(x=0;x<W;x+=70){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(y=0;y<H;y+=70){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    for(i=0;i<nodes.length;i++){
+      for(j=i+1;j<nodes.length;j++){
+        var dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<180){ctx.beginPath();ctx.strokeStyle='rgba(74,158,255,'+((1-dist/180)*.12)+')';ctx.lineWidth=.5;ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.stroke();}
+      }
+    }
+    nodes.forEach(function(n){
+      if(advance){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;}
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(74,158,255,0.5)';ctx.fill();
+    });
+    s.particles.forEach(function(p){
+      if(advance){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(200,200,220,'+p.alpha+')';ctx.fill();
+    });
+  }
+});
+
+// ─── SERVICE CANVAS: data flow visualization（端のラベル欠け防止の余白付き）
+createScene('service-canvas',{
+  init:function(){},
+  draw:function(s,advance){
+    var ctx=s.ctx,W=s.W,H=s.H,x,y,i;
+    if(advance)s.t+=.008;
+    var t=s.t;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(74,158,255,0.05)';ctx.lineWidth=.5;
+    for(x=0;x<W;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    // スマホは3項目、PCは5項目
+    var labels=W<600?['AI','SYSTEM','OUTPUT']:['AI MODEL','DATA PIPELINE','SYSTEM API','BUSINESS LOGIC','OUTPUT'];
+    ctx.font='9px Inter, sans-serif';
+    var maxW=0;labels.forEach(function(l){maxW=Math.max(maxW,ctx.measureText(l).width);});
+    var pad=Math.max(24,maxW/2+12);
+    var cols=labels.length,span=(W-pad*2)/(cols-1);
+    var amp=Math.max(0,Math.min(20,H/2-30));
+    for(i=0;i<cols;i++){
+      x=pad+span*i;
+      var wave=Math.sin(t+i*.8)*amp;
+      ctx.beginPath();ctx.strokeStyle='rgba(74,158,255,'+(.15+Math.sin(t+i)*.05)+')';ctx.lineWidth=1;ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+      ctx.beginPath();ctx.arc(x,H/2+wave,6,0,Math.PI*2);ctx.fillStyle='rgba(74,158,255,'+(.6+Math.sin(t+i)*.2)+')';ctx.fill();
+      ctx.beginPath();ctx.arc(x,H/2+wave,12,0,Math.PI*2);ctx.strokeStyle='rgba(74,158,255,'+(.2+Math.sin(t+i)*.1)+')';ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle='rgba(74,158,255,'+(.55+Math.sin(t+i)*.1)+')';ctx.textAlign='center';ctx.fillText(labels[i],x,H-12);
+      if(i<cols-1){
+        var nx=pad+span*(i+1),nwave=Math.sin(t+(i+1)*.8)*amp,cp=Math.min(40,span/3);
+        ctx.beginPath();ctx.moveTo(x+6,H/2+wave);ctx.bezierCurveTo(x+cp,H/2+wave,nx-cp,H/2+nwave,nx-6,H/2+nwave);
+        ctx.strokeStyle='rgba(74,158,255,'+(.25+Math.sin(t+i*.5)*.1)+')';ctx.lineWidth=1.5;ctx.stroke();
+        var progress=(t*.3+i*.2)%1,bx=x+(nx-x)*progress,by=H/2+wave+(nwave-wave)*progress;
+        ctx.beginPath();ctx.arc(bx,by,3,0,Math.PI*2);ctx.fillStyle='rgba(74,158,255,0.9)';ctx.fill();
+      }
+    }
+  }
+});
+
+// ─── PHILOSOPHY CANVAS: neural brain visualization
+createScene('philosophy-canvas',{
+  init:function(s){
+    var W=s.W,H=s.H;s.nodes=[];
+    for(var i=0;i<60;i++){
+      var angle=Math.random()*Math.PI*2,radius=Math.random()*Math.min(W,H)*.4;
+      var bx=W/2+Math.cos(angle)*radius,by=H/2+Math.sin(angle)*radius;
+      s.nodes.push({x:bx,y:by,baseX:bx,baseY:by,r:Math.random()*2+.5,phase:Math.random()*Math.PI*2});
+    }
+  },
+  draw:function(s,advance){
+    var ctx=s.ctx,W=s.W,H=s.H,nodes=s.nodes,i,j;
+    if(advance)s.t+=.006;
+    var t=s.t;
+    ctx.clearRect(0,0,W,H);
+    var grad=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.min(W,H)*.35);
+    grad.addColorStop(0,'rgba(74,158,255,0.06)');grad.addColorStop(1,'rgba(74,158,255,0)');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    nodes.forEach(function(n){n.x=n.baseX+Math.sin(t+n.phase)*15;n.y=n.baseY+Math.cos(t+n.phase*.7)*10;});
+    for(i=0;i<nodes.length;i++){
+      for(j=i+1;j<nodes.length;j++){
+        var dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){ctx.beginPath();ctx.strokeStyle='rgba(74,158,255,'+((1-d/120)*.15)+')';ctx.lineWidth=.6;ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.stroke();}
+      }
+    }
+    nodes.forEach(function(n){
+      var pulse=.4+Math.sin(t*2+n.phase)*.2;
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(74,158,255,'+pulse+')';ctx.fill();
+    });
+  }
+});
+
+// ─── COMPANY CANVAS: Tokyo skyline + data
+var buildings=[
+  {x:.03,w:.04,h:.6},{x:.08,w:.025,h:.8},{x:.115,w:.035,h:.5},
+  {x:.16,w:.04,h:.75},{x:.21,w:.02,h:.45},{x:.24,w:.02,h:.9},
+  {x:.27,w:.04,h:.6},{x:.32,w:.025,h:.7},{x:.355,w:.03,h:.55},
+  {x:.59,w:.03,h:.7},{x:.63,w:.025,h:.85},{x:.665,w:.04,h:.55},
+  {x:.715,w:.035,h:.8},{x:.76,w:.025,h:.5},{x:.795,w:.02,h:.9},
+  {x:.825,w:.04,h:.65},{x:.875,w:.03,h:.75},{x:.915,w:.025,h:.55},
+  {x:.95,w:.04,h:.6}
+];
+createScene('company-canvas',{
+  init:function(){},
+  draw:function(s,advance){
+    var ctx=s.ctx,W=s.W,H=s.H;
+    if(advance)s.t+=.006;
+    var t=s.t;
+    ctx.clearRect(0,0,W,H);
+    var sg=ctx.createLinearGradient(0,0,0,H);
+    sg.addColorStop(0,'rgba(8,8,8,1)');sg.addColorStop(1,'rgba(15,20,35,1)');
+    ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+    var hg=ctx.createRadialGradient(W/2,H,0,W/2,H,W*.6);
+    hg.addColorStop(0,'rgba(74,158,255,0.08)');hg.addColorStop(1,'rgba(74,158,255,0)');
+    ctx.fillStyle=hg;ctx.fillRect(0,0,W,H);
+    buildings.forEach(function(b,i){
+      var bx=b.x*W,bw=b.w*W,bh=b.h*H*.9,by=H-bh;
+      var bg=ctx.createLinearGradient(bx,by,bx,H);
+      bg.addColorStop(0,'rgba(74,158,255,'+(.08+Math.sin(t+i)*.02)+')');bg.addColorStop(1,'rgba(30,45,70,0.4)');
+      ctx.fillStyle=bg;ctx.fillRect(bx,by,bw,bh);
+      ctx.strokeStyle='rgba(74,158,255,0.15)';ctx.lineWidth=.5;ctx.strokeRect(bx,by,bw,bh);
+      for(var wy=by+6;wy<H-6;wy+=10){
+        for(var wx=bx+3;wx<bx+bw-3;wx+=8){
+          if(Math.sin(t*.5+wx*wy)>.2){ctx.fillStyle='rgba(150,200,255,0.3)';ctx.fillRect(wx,wy,4,5);}
+        }
+      }
+    });
+    ctx.fillStyle='rgba(74,158,255,0.04)';ctx.fillRect(0,H*.85,W,H*.15);
+    // 中央テキスト（狭い画面では文字サイズを縮小）
+    var txt='TOKYO · JAPAN  ·  東京都北区赤羽';
+    var fs=12,ls=4,hasLS=('letterSpacing' in ctx);
+    var setFont=function(){if(hasLS)ctx.letterSpacing=ls+'px';ctx.font=fs+'px Inter, sans-serif';};
+    setFont();
+    while(fs>8&&ctx.measureText(txt).width>W-32){fs--;ls=Math.max(1,ls-1);setFont();}
+    ctx.fillStyle='rgba(74,158,255,0.35)';ctx.textAlign='center';
+    ctx.fillText(txt,W/2,H/2);
+    if(hasLS)ctx.letterSpacing='0px';
+  }
+});
+
+// ─── CONTACT CANVAS: particle field
+createScene('contact-canvas',{
+  init:function(s){
+    var W=s.W,H=s.H;s.pts=[];
+    for(var i=0;i<50;i++)s.pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,a:Math.random()*.2+.05});
+  },
+  draw:function(s,advance){
+    var ctx=s.ctx,W=s.W,H=s.H,x,y;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,0.02)';ctx.lineWidth=.5;
+    for(x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    var g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.4);
+    g.addColorStop(0,'rgba(74,158,255,0.04)');g.addColorStop(1,'rgba(74,158,255,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    s.pts.forEach(function(p){
+      if(advance){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(74,158,255,'+p.a+')';ctx.fill();
+    });
+  }
+});
+})();
+</script>
+</body>
+</html>
